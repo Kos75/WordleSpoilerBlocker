@@ -4,169 +4,158 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wordle Spoiler Blocker</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2210%22 fill=%22%236aaa64%22/></svg>">
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <meta name="description" content="Automatically remove letters from Wordle screenshots to share spoiler-free results.">
     <style>
+        /* Dark Mode Scrollbars */
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+        ::-webkit-scrollbar-track { background: #0f172a; } 
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; } 
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
         .drop-zone {
             transition: all 0.3s ease;
-            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%23CBD5E1FF' stroke-width='4' stroke-dasharray='12%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%23475569' stroke-width='4' stroke-dasharray='12%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
         }
         .drop-zone.drag-over {
-            background-color: #eff6ff;
-            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%233B82F6FF' stroke-width='4' stroke-dasharray='12%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+            background-color: #1e293b; 
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%23A855F7' stroke-width='4' stroke-dasharray='12%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col">
 
-    <!-- Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-10">
         <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-green-600 rounded-md flex items-center justify-center shadow-sm">
+                <div class="w-10 h-10 bg-green-600 rounded-md flex items-center justify-center shadow-lg shadow-green-900/20">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                     </svg>
                 </div>
-                <h1 class="text-xl font-bold text-slate-800 tracking-tight">Wordle Spoiler Blocker</h1>
+                <h1 class="text-xl font-bold text-slate-100 tracking-tight">Wordle Spoiler Blocker</h1>
             </div>
-            <span class="text-xs font-mono bg-purple-100 text-purple-700 px-2 py-1 rounded border border-purple-200">v4.0 (Tile Hunter)</span>
+            <span class="text-xs font-mono bg-slate-700 text-purple-400 px-2 py-1 rounded border border-slate-600">v4.2 (Fix)</span>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-8">
         
-        <!-- Hero -->
         <div class="text-center mb-10 max-w-2xl mx-auto">
-            <h2 class="text-3xl font-bold mb-3 text-slate-900">Crazy stuff: <span class="text-purple-600">crrazy</span>.</h2>
-            <p class="text-slate-600">
-                Raora Panthera is a female English speaking Virtual YouTuber associated with hololive. She debuted in June 2024 as part of hololive English fourth generation -Justice-, alongside Elizabeth Rose Bloodflame, Gigi Murin and Cecilia Immergreen.
+            <h2 class="text-3xl font-bold mb-3 text-slate-100">Crazy stuff: <span class="text-purple-400">crrazy</span>.</h2>
+            <p class="text-slate-400">
+                Raora Panthera is a female English speaking Virtual YouTuber associated with hololive. She debuted in June 2024 as part of hololive English fourth generation -Justice-.
             </p>
         </div>
 
-        <!-- App Interface -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             
-            <!-- Left: Upload & Controls -->
             <div class="flex flex-col gap-6">
                 
-                <!-- Drop Zone -->
-                <div id="dropArea" class="drop-zone h-64 w-full rounded-2xl flex flex-col items-center justify-center cursor-pointer relative group bg-white hover:bg-slate-50 shadow-sm">
+                <div id="dropArea" class="drop-zone h-64 w-full rounded-2xl flex flex-col items-center justify-center cursor-pointer relative group bg-slate-800 hover:bg-slate-700/50 shadow-sm">
                     <input type="file" id="fileInput" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
                     
                     <div class="text-center pointer-events-none transition-transform group-hover:scale-105 duration-200 p-4">
-                        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                        <div class="w-16 h-16 bg-slate-700 text-slate-400 group-hover:text-purple-400 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner transition-colors">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                         </div>
-                        <p class="text-lg font-medium text-slate-700">Click or drag image here</p>
-                        <p class="text-sm text-slate-400 mt-1">Best for standard or dark mode screenshots</p>
+                        <p class="text-lg font-medium text-slate-200">Click or drag image here</p>
+                        <p class="text-sm text-slate-500 mt-1">Best for standard or dark mode screenshots</p>
                     </div>
                 </div>
 
-                <!-- Controls (Hidden until upload) -->
-                <div id="controls" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hidden transition-all duration-500">
-                    <h3 class="font-semibold text-slate-800 mb-4 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500" viewBox="0 0 20 20" fill="currentColor">
+                <div id="controls" class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg hidden transition-all duration-500">
+                    <h3 class="font-semibold text-slate-200 mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
                         </svg>
                         Detection Sensitivity
                     </h3>
                     
                     <div class="mb-4">
-                        <label class="flex justify-between text-sm font-medium text-slate-700 mb-2">
+                        <label class="flex justify-between text-sm font-medium text-slate-300 mb-2">
                             Color Match Tolerance
-                            <span id="toleranceValue" class="text-slate-400 font-mono">15</span>
+                            <span id="toleranceValue" class="text-slate-500 font-mono">15</span>
                         </label>
-                        <input type="range" id="tolerance" min="10" max="150" value="15" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-purple-600">
-                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                        <input type="range" id="tolerance" min="10" max="150" value="15" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-500">
+                        <div class="flex justify-between text-xs text-slate-500 mt-1">
                             <span>Strict</span>
                             <span>Loose</span>
                         </div>
                     </div>
                     
-                    <div class="text-xs text-slate-500 bg-purple-50 p-3 rounded border border-purple-100">
+                    <div class="text-xs text-slate-400 bg-slate-900/50 p-3 rounded border border-slate-700/50">
                         <p><strong>How it works:</strong> We detect the full bounding box of each colored tile and paint a solid square over it. This method ignores grid lines and text completely.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Right: Result -->
             <div class="flex flex-col gap-4">
-                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-lg min-h-[350px] flex items-center justify-center relative overflow-hidden bg-[url('data:image/svg+xml,%3csvg%20width=\'20\'%20height=\'20\'%20viewBox=\'0%200%2020%2020\'%20xmlns=\'http://www.w3.org/2000/svg\'%3e%3cg%20fill=\'%23f1f5f9\'%20fill-opacity=\'0.6\'%3e%3cpath%20d=\'M0%200h20L0%2020z\'/%3e%3c/g%3e%3c/svg%3e')]">
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 shadow-xl min-h-[350px] flex items-center justify-center relative overflow-hidden bg-[url('data:image/svg+xml,%3csvg%20width=\'20\'%20height=\'20\'%20viewBox=\'0%200%2020%2020\'%20xmlns=\'http://www.w3.org/2000/svg\'%3e%3cg%20fill=\'%231e293b\'%20fill-opacity=\'0.6\'%3e%3cpath%20d=\'M0%200h20L0%2020z\'/%3e%3c/g%3e%3c/svg%3e')]">
                     
-                    <!-- Initial Placeholder -->
-                    <div id="previewPlaceholder" class="text-slate-400 flex flex-col items-center">
-                        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div id="previewPlaceholder" class="text-slate-500 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-slate-700/50 rounded-full flex items-center justify-center mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                         </div>
                         <span class="font-medium">No image loaded</span>
                     </div>
                     
-                    <!-- Canvas -->
                     <canvas id="resultCanvas" class="max-w-full h-auto shadow-md hidden rounded"></canvas>
                     
-                    <!-- Processing Loader -->
-                    <div id="loader" class="absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center hidden z-20">
-                        <div class="w-12 h-12 border-4 border-slate-200 border-t-purple-600 rounded-full animate-spin mb-3"></div>
-                        <span id="statusText" class="text-slate-700 font-medium animate-pulse">Reconstructing tiles...</span>
+                    <div id="loader" class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm flex flex-col items-center justify-center hidden z-20">
+                        <div class="w-12 h-12 border-4 border-slate-700 border-t-purple-500 rounded-full animate-spin mb-3"></div>
+                        <span id="statusText" class="text-slate-200 font-medium animate-pulse">Reconstructing tiles...</span>
                     </div>
                 </div>
 
-                <!-- Action Buttons -->
                 <div id="actionButtons" class="grid grid-cols-2 gap-3 opacity-50 pointer-events-none transition-all duration-300">
-                    <button id="downloadBtn" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white py-3 px-4 rounded-lg font-medium transition-colors shadow-sm active:scale-95 transform">
+                    <button id="downloadBtn" class="flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white py-3 px-4 rounded-lg font-medium transition-colors shadow-lg shadow-purple-900/20 active:scale-95 transform">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                         </svg>
                         Download
                     </button>
-                    <button id="copyBtn" class="flex items-center justify-center gap-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 py-3 px-4 rounded-lg font-medium transition-colors shadow-sm active:scale-95 transform">
+                    <button id="copyBtn" class="flex items-center justify-center gap-2 bg-slate-700 border border-slate-600 hover:bg-slate-600 text-slate-200 py-3 px-4 rounded-lg font-medium transition-colors shadow-sm active:scale-95 transform">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
                         </svg>
-                        Copy Image
+                        <span id="copyBtnText">Share Image</span>
                     </button>
                 </div>
-                <div id="copyFeedback" class="text-center text-green-600 text-sm font-medium h-5 opacity-0 transition-opacity duration-300">Copied to clipboard!</div>
+                <div id="copyFeedback" class="text-center text-green-400 text-sm font-medium h-5 opacity-0 transition-opacity duration-300">Image ready to share!</div>
             </div>
         </div>
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-6 mt-8">
+    <footer class="bg-slate-900 border-t border-slate-800 py-6 mt-8">
         <div class="max-w-5xl mx-auto px-4 text-center text-slate-500 text-sm">
             <p>Runs entirely locally. No data is uploaded.</p>
         </div>
     </footer>
 
     <script>
-        // --- Constants & Config ---
         const WORDLE_PALETTE = [
-            { r: 106, g: 170, b: 100 }, // Green (Standard)
-            { r: 83,  g: 141, b: 78 },  // Green (Dark)
-            { r: 201, g: 180, b: 88 },  // Yellow (Standard)
-            { r: 181, g: 159, b: 59 },  // Yellow (Dark)
-            
-            // Expanded Grey Support
-            { r: 120, g: 124, b: 126 }, // Grey (Standard)
-            { r: 58,  g: 58,  b: 60 },  // Grey (Dark)
-            { r: 140, g: 140, b: 140 }, // Grey (Lighter)
+            { r: 106, g: 170, b: 100 }, 
+            { r: 83,  g: 141, b: 78 },  
+            { r: 201, g: 180, b: 88 },  
+            { r: 181, g: 159, b: 59 },  
+            { r: 120, g: 124, b: 126 }, 
+            { r: 58,  g: 58,  b: 60 },  
+            { r: 140, g: 140, b: 140 }, 
             { r: 129, g: 131, b: 132 }, 
             { r: 134, g: 136, b: 138 }, 
             { r: 121, g: 121, b: 121 }, 
-            { r: 166, g: 166, b: 166 }, // Mac Grey
-            { r: 47,  g: 47,  b: 49 },  // High Contrast Dark
-            
-            { r: 133, g: 192, b: 249 }, // Blue (High Contrast)
-            { r: 245, g: 121, b: 58 },  // Orange (High Contrast)
+            { r: 166, g: 166, b: 166 }, 
+            { r: 47,  g: 47,  b: 49 },  
+            { r: 133, g: 192, b: 249 }, 
+            { r: 245, g: 121, b: 58 },  
         ];
 
         const dropArea = document.getElementById('dropArea');
@@ -182,11 +171,17 @@
         const actionButtons = document.getElementById('actionButtons');
         const downloadBtn = document.getElementById('downloadBtn');
         const copyBtn = document.getElementById('copyBtn');
+        const copyBtnText = document.getElementById('copyBtnText');
         const copyFeedback = document.getElementById('copyFeedback');
 
         let currentImg = null;
 
-        // --- Event Listeners ---
+        if (navigator.canShare) {
+            copyBtnText.textContent = "Share Image";
+        } else {
+            copyBtnText.textContent = "Copy Image";
+        }
+
         ['dragenter', 'dragover'].forEach(eName => {
             dropArea.addEventListener(eName, (e) => { e.preventDefault(); dropArea.classList.add('drag-over'); }, false);
         });
@@ -210,17 +205,65 @@
         });
 
         copyBtn.addEventListener('click', () => {
+            // Prevent double clicking while processing
+            if (copyBtn.classList.contains('opacity-50')) return;
+            
+            // Temporary visual feedback that it's working
+            copyBtn.classList.add('opacity-50');
+            copyBtnText.textContent = "Preparing...";
+
             canvas.toBlob(async (blob) => {
-                try {
-                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-                    showFeedback();
-                } catch (err) { alert('Clipboard access denied or not supported.'); }
+                if (!blob) {
+                    resetCopyBtn();
+                    return;
+                }
+                
+                const file = new File([blob], "wordle-result.png", { type: "image/png" });
+                
+                // IMPORTANT FIX: 
+                // We ONLY send 'files'. We do NOT send 'text' or 'title'. 
+                // Sending text+file causes double-bubbles on WhatsApp.
+                const shareData = { files: [file] };
+
+                if (navigator.canShare && navigator.canShare(shareData)) {
+                    try {
+                        await navigator.share(shareData);
+                        showFeedback("Shared successfully!");
+                    } catch (err) {
+                        // AbortError means user closed the share sheet. We do nothing.
+                        // Only if it's a real error do we try fallback.
+                        if (err.name !== 'AbortError') {
+                            console.error("Share failed", err);
+                            await tryCopyClipboard(blob);
+                        }
+                    }
+                } else {
+                    await tryCopyClipboard(blob);
+                }
+                
+                resetCopyBtn();
             });
         });
 
-        function showFeedback() {
+        function resetCopyBtn() {
+            copyBtn.classList.remove('opacity-50');
+            copyBtnText.textContent = navigator.canShare ? "Share Image" : "Copy Image";
+        }
+
+        async function tryCopyClipboard(blob) {
+            try {
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                showFeedback("Copied to clipboard!");
+            } catch (err) {
+                console.error(err);
+                alert("Could not automatically copy image. Please use the Download button.");
+            }
+        }
+
+        function showFeedback(msg) {
+            copyFeedback.textContent = msg || "Success!";
             copyFeedback.classList.remove('opacity-0');
-            setTimeout(() => copyFeedback.classList.add('opacity-0'), 2000);
+            setTimeout(() => copyFeedback.classList.add('opacity-0'), 2500);
         }
 
         function handleFiles(files) {
@@ -240,8 +283,6 @@
             reader.readAsDataURL(files[0]);
         }
 
-        // --- TILE HUNTER ALGORITHM (Flood Fill) ---
-
         async function processImage(img) {
             statusText.textContent = "Hunting tiles...";
             
@@ -256,13 +297,8 @@
 
             const tolerance = parseInt(toleranceInput.value);
             const toleranceSq = tolerance * tolerance;
-
-            // Used to track pixels we've already processed so we don't flood fill the same tile twice
             const visited = new Uint8Array(width * height); 
 
-            // Wordle Constraints
-            // A tile is roughly 1/5th of the width, minus padding. 
-            // We allow a range to account for cropped screenshots.
             const minTileDim = Math.floor(width / 10); 
             const maxTileDim = Math.floor(width / 3);
 
@@ -274,16 +310,11 @@
                 return null;
             }
 
-            // Iterative Flood Fill
-            // Returns bounding box {minX, maxX, minY, maxY} and average color of the blob
             function floodFill(startX, startY, baseColor) {
                 const stack = [startX, startY];
                 let minX = startX, maxX = startX;
                 let minY = startY, maxY = startY;
                 let pixelCount = 0;
-                
-                // We assume the blob is roughly the baseColor. 
-                // We don't need to recalculate avg color perfectly, just using baseColor is usually fine for the fill.
                 
                 while (stack.length > 0) {
                     const y = stack.pop();
@@ -293,14 +324,12 @@
                     if (visited[idx]) continue;
                     visited[idx] = 1;
 
-                    // Update bounds
                     if (x < minX) minX = x;
                     if (x > maxX) maxX = x;
                     if (y < minY) minY = y;
                     if (y > maxY) maxY = y;
                     pixelCount++;
 
-                    // Check neighbors
                     const neighbors = [
                         {dx: 0, dy: -1}, {dx: 0, dy: 1},
                         {dx: -1, dy: 0}, {dx: 1, dy: 0}
@@ -318,8 +347,6 @@
                                 const g = data[ptr+1];
                                 const b = data[ptr+2];
                                 
-                                // Check if neighbor matches the palette AND is close to our specific start color
-                                // This prevents merging two different colored tiles if they touch (unlikely but possible)
                                 const distSq = (r - baseColor.r)**2 + (g - baseColor.g)**2 + (b - baseColor.b)**2;
                                 
                                 if (distSq < toleranceSq) {
@@ -332,13 +359,10 @@
                 return { minX, maxX, minY, maxY, count: pixelCount };
             }
 
-            // Main Scan Loop
-            // We skip pixels to make the initial scan faster. 4px steps are fine to hit a tile.
             const STEP = 4; 
             const detectedTiles = [];
 
             for (let y = 0; y < height; y += STEP) {
-                // Yield to UI occasionally
                 if (y % 100 === 0) await new Promise(r => setTimeout(r, 0));
 
                 for (let x = 0; x < width; x += STEP) {
@@ -353,19 +377,14 @@
                     const match = getMatchingColor(r, g, b);
                     
                     if (match) {
-                        // Found a colored pixel that hasn't been processed!
-                        // Find the EXTENT of this tile.
                         const blob = floodFill(x, y, match);
                         
                         const bWidth = blob.maxX - blob.minX;
                         const bHeight = blob.maxY - blob.minY;
 
-                        // Filter: Must be roughly tile-sized
-                        // This filters out tiny noise or huge background fills
                         if (bWidth > minTileDim && bWidth < maxTileDim && 
                             bHeight > minTileDim && bHeight < maxTileDim) {
                             
-                            // Aspect ratio check (roughly square, allow some wiggle for 'i' dots etc? No, Wordle tiles are square)
                             const aspect = bWidth / bHeight;
                             if (aspect > 0.8 && aspect < 1.2) {
                                 detectedTiles.push({
@@ -381,12 +400,8 @@
                 }
             }
 
-            // Paint Over
-            // We do this last so we don't mess up the read data (though we read from 'imageData' and draw to 'ctx', so it's fine)
             for (let tile of detectedTiles) {
                 ctx.fillStyle = `rgb(${tile.color.r}, ${tile.color.g}, ${tile.color.b})`;
-                
-                // Expand rect by 1px to cover anti-aliased edges cleanly
                 const pad = 1; 
                 ctx.fillRect(tile.x - pad, tile.y - pad, tile.w + (pad*2), tile.h + (pad*2));
             }
